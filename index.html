@@ -1,0 +1,727 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adam's Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            padding: 0 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 0;
+        }
+
+        .logo i {
+            color: #fdbb2d;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 20px 15px;
+            display: block;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fdbb2d;
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: white;
+            min-width: 220px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            border-radius: 0 0 5px 5px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .dropdown-2 {
+            left: 100%;
+            top: 0;
+        }
+
+        .nav-item:hover > .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            padding: 0;
+        }
+
+        .dropdown-link {
+            color: #333;
+            text-decoration: none;
+            padding: 12px 15px;
+            display: block;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-link:hover {
+            background-color: #f5f7fa;
+            color: #1a2a6c;
+            padding-left: 20px;
+        }
+
+        .dropdown-header {
+            font-weight: bold;
+            color: #1a2a6c;
+            padding: 12px 15px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            color: white;
+            font-size: 24px;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #1a2a6c;
+            font-size: 32px;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #1a2a6c, #b21f1f);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-img {
+            height: 200px;
+            background-color: #f5f7fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #1a2a6c;
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .product-desc {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .product-price {
+            font-weight: bold;
+            color: #b21f1f;
+            font-size: 20px;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #1a2a6c, #0d1b4d);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: #fdbb2d;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #fdbb2d;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: #fdbb2d;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        @media (max-width: 992px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background-color: #1a2a6c;
+                width: 80%;
+                height: calc(100vh - 70px);
+                transition: all 0.5s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                overflow-y: auto;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-item {
+                width: 100%;
+            }
+
+            .nav-link {
+                padding: 15px 20px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .dropdown {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                background-color: rgba(0, 0, 0, 0.1);
+                width: 100%;
+                display: none;
+            }
+
+            .dropdown.active {
+                display: block;
+            }
+
+            .dropdown-2 {
+                left: 0;
+                top: auto;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-laptop-code"></i>
+                AdamStore
+            </a>
+            
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Desktop</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Laptop</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Component</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Monitor</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Power</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-mobile-alt"></i> Phone
+                    </a>
+                    <ul class="dropdown">
+                        <li class="dropdown-header">Mobile Brands</li>
+                        <li class="dropdown-item">
+                            <a href="#" class="dropdown-link">Samsung</a>
+                            <ul class="dropdown dropdown-2">
+                                <li class="dropdown-item">
+                                    <a href="#" class="dropdown-link">Galaxy S23</a>
+                                </li>
+                                <li class="dropdown-item">
+                                    <a href="#" class="dropdown-link">Galaxy Z Fold</a>
+                                </li>
+                                <li class="dropdown-item">
+                                    <a href="#" class="dropdown-link">Galaxy A54</a>
+                                </li>
+                                <li class="dropdown-item">
+                                    <a href="#" class="dropdown-link">Galaxy Note</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-item">
+                            <a href="#" class="dropdown-link">Apple</a>
+                            <ul class="dropdown dropdown-2">
+                                <li class="dropdown-item">
+                                    <a href="#" class="dropdown-link">iPhone 15 Pro</a>
+                                </li>
+                                <li class="dropdown-item">
+                                    <a href="#" class="dropdown-link">iPhone 14</a>
+                                </li>
+                                <li class="dropdown-item">
+                                    <a href="#" class="dropdown-link">iPhone SE</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-item">
+                            <a href="#" class="dropdown-link">Xiaomi</a>
+                            <ul class="dropdown dropdown-2">
+                                <li class="dropdown-item">
+                                    <a href="#" class="dropdown-link">Redmi Note 12</a>
+                                </li>
+                                <li class="dropdown-item">
+                                    <a href="#" class="dropdown-link">Mi 13</a>
+                                </li>
+                                <li class="dropdown-item">
+                                    <a href="#" class="dropdown-link">Poco F5</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-item">
+                            <a href="#" class="dropdown-link">OnePlus</a>
+                            <ul class="dropdown dropdown-2">
+                                <li class="dropdown-item">
+                                    <a href="#" class="dropdown-link">OnePlus 11</a>
+                                </li>
+                                <li class="dropdown-item">
+                                    <a href="#" class="dropdown-link">OnePlus Nord</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-item">
+                            <a href="#" class="dropdown-link">Google</a>
+                            <ul class="dropdown dropdown-2">
+                                <li class="dropdown-item">
+                                    <a href="#" class="dropdown-link">Pixel 7 Pro</a>
+                                </li>
+                                <li class="dropdown-item">
+                                    <a href="#" class="dropdown-link">Pixel 7a</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-item">
+                            <a href="#" class="dropdown-link">Oppo</a>
+                            <ul class="dropdown dropdown-2">
+                                <li class="dropdown-item">
+                                    <a href="#" class="dropdown-link">Find X5 Pro</a>
+                                </li>
+                                <li class="dropdown-item">
+                                    <a href="#" class="dropdown-link">Reno 8</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-item">
+                            <a href="#" class="dropdown-link">Vivo</a>
+                            <ul class="dropdown dropdown-2">
+                                <li class="dropdown-item">
+                                    <a href="#" class="dropdown-link">X90 Pro</a>
+                                </li>
+                                <li class="dropdown-item">
+                                    <a href="#" class="dropdown-link">V27</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-item">
+                            <a href="#" class="dropdown-link">Realme</a>
+                            <ul class="dropdown dropdown-2">
+                                <li class="dropdown-item">
+                                    <a href="#" class="dropdown-link">Realme 11 Pro</a>
+                                </li>
+                                <li class="dropdown-item">
+                                    <a href="#" class="dropdown-link">Realme GT</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-item">
+                            <a href="#" class="dropdown-link">Motorola</a>
+                            <ul class="dropdown dropdown-2">
+                                <li class="dropdown-item">
+                                    <a href="#" class="dropdown-link">Edge 40</a>
+                                </li>
+                                <li class="dropdown-item">
+                                    <a href="#" class="dropdown-link">Moto G</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-item">
+                            <a href="#" class="dropdown-link">Nokia</a>
+                            <ul class="dropdown dropdown-2">
+                                <li class="dropdown-item">
+                                    <a href="#" class="dropdown-link">G60</a>
+                                </li>
+                                <li class="dropdown-item">
+                                    <a href="#" class="dropdown-link">X30</a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Tablet</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Office Equipment</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Camera</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Security</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Networking</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Software</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Server & Storage</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Accessories</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Gadget</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Gaming</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">TV</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Appliance</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Latest Tech Gadgets & Electronics</h1>
+            <p>Discover the newest smartphones, laptops, gaming gear and more at unbeatable prices</p>
+            <a href="#" class="btn">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <div class="container">
+        <h2 class="section-title">Featured Products</h2>
+        <div class="products">
+            <div class="product-card">
+                <div class="product-img">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">Samsung Galaxy S23 Ultra</h3>
+                    <p class="product-desc">Latest flagship with advanced camera and S Pen</p>
+                    <div class="product-price">$1,199.99</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">
+                    <i class="fas fa-laptop"></i>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">MacBook Pro 16"</h3>
+                    <p class="product-desc">Powerful laptop for professionals and creatives</p>
+                    <div class="product-price">$2,499.99</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">
+                    <i class="fas fa-headphones"></i>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">Sony WH-1000XM5</h3>
+                    <p class="product-desc">Industry-leading noise canceling headphones</p>
+                    <div class="product-price">$399.99</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">PlayStation 5</h3>
+                    <p class="product-desc">Next-gen gaming console with 4K graphics</p>
+                    <div class="product-price">$499.99</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>About AdamStore</h3>
+                <p>Your one-stop destination for all electronics and tech gadgets. We offer the latest products at competitive prices with excellent customer service.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Products</a></li>
+                    <li><a href="#">Deals</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Customer Service</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Return Policy</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Warranty</a></li>
+                    <li><a href="#">Support Center</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Tech Street, Silicon Valley, CA</li>
+                    <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                    <li><i class="fas fa-envelope"></i> info@techstore.com</li>
+                    <li><i class="fas fa-clock"></i> Mon-Fri: 9AM-6PM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 AdamStore. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
